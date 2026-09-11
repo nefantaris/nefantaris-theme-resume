@@ -1,0 +1,73 @@
+.claude/rules/frontend.md
+  s_17b74f3ac4997b::t_363f5e7fe6c47b 1-232
+.github/renovate.json
+  s_17b74f3ac4997b::t_5ec6cc818d6ece 1-24
+.github/workflows/check.yml
+  s_17b74f3ac4997b::t_e8033a8a2a0f1d 1-39
+.gitignore
+  s_17b74f3ac4997b::t_7ce0924627af60 1-5
+BRIEF.md
+  s_17b74f3ac4997b::t_b2297021c9cedf 1-30
+LICENSE
+  s_17b74f3ac4997b::t_f768037915479f 1-21
+Layout.tsx
+  s_17b74f3ac4997b::t_ea8a25811afe11 1-177
+README.md
+  s_17b74f3ac4997b::t_84bc4145ee1733 1-263
+classNames.ts
+  s_17b74f3ac4997b::t_fb4dd0c49058fd 1-24
+components/ChipList.tsx
+  s_17b74f3ac4997b::t_4a4610b618d299 1-34
+components/ModeSwitch.tsx
+  s_17b74f3ac4997b::t_c6a4d2e4ce6fb2 1-63
+components/PostDate.tsx
+  s_17b74f3ac4997b::t_000f3a5d754475 1-15
+components/PostList.tsx
+  s_17b74f3ac4997b::t_8232e3457523f1 1-54
+components/Prose.tsx
+  s_17b74f3ac4997b::t_39e422e9bf3cfa 1-104
+components/contentNodes.ts
+  s_17b74f3ac4997b::t_ae65633fe49e7d 1-137
+components/formatPostDate.ts
+  s_17b74f3ac4997b::t_5a4620ea2f3f7b 1-49
+components/railGrid.ts
+  s_17b74f3ac4997b::t_125787656e1257 1-4
+directives/Buttons.tsx
+  s_17b74f3ac4997b::t_55f9f3e5e29cbf 1-89
+directives/Cards.tsx
+  s_17b74f3ac4997b::t_aae20df4f86126 1-92
+directives/Experience.tsx
+  s_17b74f3ac4997b::t_1b75b096795689 1-83
+directives/Skills.tsx
+  s_17b74f3ac4997b::t_543642dbd36874 1-23
+templates/BlogIndexTemplate.tsx
+  s_17b74f3ac4997b::t_cd9636f217277b 1-74
+templates/HomeTemplate.tsx
+  s_17b74f3ac4997b::t_db0dc1780c2e1c 1-232
+templates/NotFoundTemplate.tsx
+  s_17b74f3ac4997b::t_21448a5f010d2d 1-27
+templates/PageTemplate.tsx
+  s_17b74f3ac4997b::t_495fc0067975b6 1-25
+templates/PostTemplate.tsx
+  s_17b74f3ac4997b::t_e4545099a5e8a9 1-50
+theme.css
+  s_17b74f3ac4997b::t_e3c8316f98422e 1-236
+theme.json
+  s_17b74f3ac4997b::t_078b23ab048b34 1-19
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "144e011d598059da9d105c8e0c77c15382701c6b",
+  "prompts": {},
+  "sessions": {
+    "s_17b74f3ac4997b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7ef3a635-b405-4da4-a781-c1334f92ba21",
+        "model": "claude-fable-5-1"
+      },
+      "human_author": "adamjsturge <adamjsturge@gmail.com>"
+    }
+  }
+}
