@@ -1,0 +1,34 @@
+import type { ReactNode } from "react";
+import classNames from "../classNames";
+
+type ChipListProps = {
+    items: ReactNode[];
+    size: "md" | "sm";
+    className?: string;
+};
+
+const ChipList = ({ items, size, className }: ChipListProps) => (
+    <ul
+        className={classNames(
+            "flex list-none flex-wrap pl-0",
+            size === "md" ? "gap-2" : "gap-1.5",
+            className
+        )}
+    >
+        {items.map((item, index) => (
+            <li
+                key={index}
+                className={classNames(
+                    "border-brand-border bg-brand-surface text-brand-text mt-0 rounded-md border leading-5",
+                    size === "md"
+                        ? "px-2.5 py-1 text-sm"
+                        : "px-2 py-0.5 text-xs"
+                )}
+            >
+                {item}
+            </li>
+        ))}
+    </ul>
+);
+
+export default ChipList;

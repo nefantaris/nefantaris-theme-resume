@@ -1,0 +1,39 @@
+name: Theme check
+
+on:
+    push:
+        branches: [main]
+    pull_request:
+        branches: [main]
+    workflow_dispatch:
+
+jobs:
+    check:
+        runs-on: ubuntu-latest
+
+        steps:
+            - name: Check out the theme
+              uses: actions/checkout@v7
+              with:
+                  path: nefantaris-theme-resume
+
+            - name: Check out nefantaris-core
+              uses: actions/checkout@v7
+              with:
+                  repository: nefantaris/nefantaris-core
+                  path: nefantaris-core
+
+            - name: Set up Node.js
+              uses: actions/setup-node@v6
+              with:
+                  node-version: "24.19.0"
+                  cache: "npm"
+                  cache-dependency-path: nefantaris-core/package-lock.json
+
+            - name: Install nefantaris-core
+              working-directory: nefantaris-core
+              run: npm ci
+
+            - name: Run nef theme check
+              working-directory: nefantaris-core
+              run: npx tsx src/cli/index.ts theme check ../nefantaris-theme-resume

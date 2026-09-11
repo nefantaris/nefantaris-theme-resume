@@ -1,0 +1,19 @@
+{
+    "name": "nefantaris-theme-resume",
+    "contract": 1,
+    "layout": "Layout.tsx",
+    "templates": {
+        "page": "templates/PageTemplate.tsx",
+        "notFound": "templates/NotFoundTemplate.tsx",
+        "home": "templates/HomeTemplate.tsx",
+        "post": "templates/PostTemplate.tsx",
+        "blogIndex": "templates/BlogIndexTemplate.tsx"
+    },
+    "directives": {
+        "buttons": "directives/Buttons.tsx",
+        "skills": "directives/Skills.tsx",
+        "experience": "directives/Experience.tsx",
+        "cards": "directives/Cards.tsx"
+    },
+    "modes": ["light", "dark"]
+}

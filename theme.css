@@ -1,0 +1,236 @@
+@font-face {
+    font-family: "Open Sans";
+    font-style: normal;
+    font-weight: 300 800;
+    font-stretch: 100%;
+    font-display: swap;
+    src: url("./fonts/OpenSansVariable-latin.woff2") format("woff2");
+    unicode-range:
+        U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+        U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+        U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+    font-family: "Open Sans";
+    font-style: normal;
+    font-weight: 300 800;
+    font-stretch: 100%;
+    font-display: swap;
+    src: url("./fonts/OpenSansVariable-latin-ext.woff2") format("woff2");
+    unicode-range:
+        U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
+        U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+        U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+    font-family: "Open Sans";
+    font-style: italic;
+    font-weight: 300 800;
+    font-stretch: 100%;
+    font-display: swap;
+    src: url("./fonts/OpenSansVariable-italic-latin.woff2") format("woff2");
+    unicode-range:
+        U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+        U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+        U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+    font-family: "Open Sans";
+    font-style: italic;
+    font-weight: 300 800;
+    font-stretch: 100%;
+    font-display: swap;
+    src: url("./fonts/OpenSansVariable-italic-latin-ext.woff2") format("woff2");
+    unicode-range:
+        U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
+        U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+        U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@theme {
+    --font-sans:
+        "Open Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+    --radius-md: 0.375rem;
+
+    --spacing: 0.25rem;
+}
+
+@theme inline {
+    --color-brand-primary: var(--brand-primary);
+    --color-brand-primaryHover: var(--brand-primary-hover);
+    --color-brand-onPrimary: var(--brand-on-primary);
+
+    --color-brand-text: var(--brand-text);
+    --color-brand-muted: var(--brand-muted);
+
+    --color-brand-background: var(--brand-background);
+    --color-brand-surface: var(--brand-surface);
+    --color-brand-border: var(--brand-border);
+}
+
+@layer base {
+    :root {
+        color-scheme: light;
+
+        --brand-primary: #b8151e;
+        --brand-primary-hover: #8f1017;
+        --brand-on-primary: #ffffff;
+
+        --brand-text: #16181d;
+        --brand-muted: #5c626e;
+
+        --brand-background: #f6f7f9;
+        --brand-surface: #ffffff;
+        --brand-border: #dcdfe3;
+    }
+
+    :root[data-mode="dark"] {
+        color-scheme: dark;
+
+        --brand-primary: #ff4d5a;
+        --brand-primary-hover: #ff6b76;
+        --brand-on-primary: #16060a;
+
+        --brand-text: #ececea;
+        --brand-muted: #9a9fa8;
+
+        --brand-background: #0f1115;
+        --brand-surface: #171a20;
+        --brand-border: #2a2f38;
+    }
+
+    html {
+        background-color: var(--brand-background);
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--brand-primary);
+        outline-offset: 2px;
+    }
+
+    summary {
+        list-style: none;
+    }
+
+    summary::-webkit-details-marker {
+        display: none;
+    }
+}
+
+@layer components {
+    [data-external-links] a[target]:not([href^="mailto:"])::after {
+        content: "↗" / "";
+        margin-inline-start: 0.4em;
+        font-size: 0.8em;
+    }
+}
+
+@media print {
+    @page {
+        margin: 1.2cm;
+    }
+
+    html {
+        font-size: 12px;
+    }
+
+    *,
+    ::before,
+    ::after {
+        transition: none;
+    }
+
+    :root,
+    :root[data-mode="dark"] {
+        color-scheme: light;
+
+        --spacing: 0.17rem;
+
+        --brand-primary: #b8151e;
+        --brand-primary-hover: #8f1017;
+        --brand-on-primary: #ffffff;
+
+        --brand-text: #16181d;
+        --brand-muted: #5c626e;
+
+        --brand-background: #ffffff;
+        --brand-surface: #ffffff;
+        --brand-border: #dcdfe3;
+    }
+
+    [data-print-hidden] {
+        display: none;
+    }
+
+    [data-buttons] ul {
+        display: block;
+        color: var(--brand-muted);
+        font-size: 0.85rem;
+        line-height: 1.5;
+    }
+
+    [data-buttons] li {
+        display: inline;
+    }
+
+    [data-buttons] [data-print-hidden] {
+        display: none;
+    }
+
+    [data-buttons] li:not([data-print-hidden]) ~ li::before {
+        content: " · ";
+    }
+
+    [data-buttons] a {
+        display: inline;
+        min-height: 0;
+        padding: 0;
+        border: 0;
+        background-color: transparent;
+        color: inherit;
+        font-weight: 600;
+    }
+
+    [data-buttons] a::after {
+        content: " " attr(data-print-href);
+        margin: 0;
+        font-size: inherit;
+        font-weight: 400;
+    }
+
+    [data-portrait] {
+        float: right;
+        width: 7rem;
+        margin: 0 0 0.75rem 1.5rem;
+    }
+
+    [data-portrait] img {
+        width: 100%;
+    }
+
+    [data-cards] {
+        grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+    }
+
+    [data-card] {
+        background-color: transparent;
+    }
+
+    [data-card] figure {
+        display: none;
+    }
+
+    [data-card],
+    [data-experience-entry] {
+        break-inside: avoid;
+    }
+
+    h2,
+    h3 {
+        break-after: avoid;
+    }
+}

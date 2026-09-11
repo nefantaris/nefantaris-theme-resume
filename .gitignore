@@ -1,0 +1,5 @@
+.nefantaris/
+node_modules
+tsconfig.json
+
+.DS_Store

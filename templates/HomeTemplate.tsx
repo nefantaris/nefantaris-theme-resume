@@ -1,0 +1,232 @@
+import type { TemplateProps } from "nefantaris";
+import { Link } from "wouter";
+import type {
+    ContentChild,
+    ContentElement,
+    ContentGroup,
+} from "../components/contentNodes";
+import {
+    flattenChildren,
+    groupAtHeading,
+    isElement,
+    isTag,
+    slugify,
+    soleImageOf,
+    textOf,
+} from "../components/contentNodes";
+import PostList from "../components/PostList";
+import Prose from "../components/Prose";
+import { railContentClasses, railGridClasses } from "../components/railGrid";
+import Buttons from "../directives/Buttons";
+
+const recentPostLimit = 3;
+const recentPostsId = "recent-posts";
+const recentPostsLabel = "Recent posts";
+const sectionsNavigationLabel = "Sections";
+
+type HomeSection = {
+    id: string;
+    label: string;
+    heading: ContentElement;
+    body: ContentChild[];
+};
+
+type SectionLink = { id: string; label: string };
+
+const uniqueId = (candidate: string, taken: Set<string>): string => {
+    let id = candidate || "section";
+    let suffix = 2;
+    while (taken.has(id)) {
+        id = `${candidate || "section"}-${suffix}`;
+        suffix += 1;
+    }
+    taken.add(id);
+    return id;
+};
+
+const toSections = (groups: ContentGroup[]): HomeSection[] => {
+    const taken = new Set<string>([recentPostsId]);
+    return groups.flatMap(({ heading, body }) => {
+        if (!heading) {
+            return [];
+        }
+        const label = textOf(heading.props.children);
+        return [{ id: uniqueId(slugify(label), taken), label, heading, body }];
+    });
+};
+
+type Hero = {
+    portrait: ContentElement | undefined;
+    metaLines: ContentChild[];
+    callsToAction: ContentChild[];
+    extras: ContentChild[];
+};
+
+const classifyHero = (nodes: ContentChild[]): Hero => {
+    const hero: Hero = {
+        portrait: undefined,
+        metaLines: [],
+        callsToAction: [],
+        extras: [],
+    };
+    for (const node of nodes) {
+        const image = soleImageOf(node);
+        if (image && hero.portrait === undefined) {
+            hero.portrait = image;
+        } else if (isElement(node) && node.type === Buttons) {
+            hero.callsToAction.push(node);
+        } else if (isTag(node, "p")) {
+            hero.metaLines.push(node);
+        } else {
+            hero.extras.push(node);
+        }
+    }
+    return hero;
+};
+
+type PortraitProps = {
+    image: ContentElement;
+};
+
+const Portrait = ({ image }: PortraitProps) => (
+    <div data-portrait="" className="mb-8 lg:mb-0">
+        <img
+            src={image.props.src}
+            alt={image.props.alt ?? ""}
+            className="aspect-[4/5] w-28 rounded-md object-cover sm:w-32 lg:w-full"
+        />
+    </div>
+);
+
+type SectionIndexProps = {
+    links: SectionLink[];
+};
+
+const SectionIndex = ({ links }: SectionIndexProps) => (
+    <nav
+        aria-label={sectionsNavigationLabel}
+        data-print-hidden=""
+        className="hidden lg:sticky lg:top-10 lg:block lg:self-start"
+    >
+        <ul className="border-brand-border flex flex-col gap-y-2 border-l pl-4 text-sm leading-6">
+            {links.map((link) => (
+                <li key={link.id}>
+                    <a
+                        href={`#${link.id}`}
+                        className="text-brand-muted hover:text-brand-text transition-colors duration-100"
+                    >
+                        {link.label}
+                    </a>
+                </li>
+            ))}
+        </ul>
+    </nav>
+);
+
+const sectionClasses =
+    "border-brand-border mt-14 border-t pt-8 first:mt-0 first:border-t-0 first:pt-0";
+
+const sectionHeadingClasses = "text-2xl font-bold tracking-tight text-balance";
+
+const HomeTemplate = ({ meta, posts, children }: TemplateProps) => {
+    const nodes = flattenChildren(children);
+    const firstSectionIndex = nodes.findIndex((node) => isTag(node, "h2"));
+    const heroNodes =
+        firstSectionIndex === -1 ? nodes : nodes.slice(0, firstSectionIndex);
+    const sectionNodes =
+        firstSectionIndex === -1 ? [] : nodes.slice(firstSectionIndex);
+    const hero = classifyHero(heroNodes);
+    const sections = toSections(groupAtHeading(sectionNodes, "h2"));
+    const recentPosts = posts.slice(0, recentPostLimit);
+    const sectionLinks: SectionLink[] = [
+        ...sections.map(({ id, label }) => ({ id, label })),
+        ...(recentPosts.length
+            ? [{ id: recentPostsId, label: recentPostsLabel }]
+            : []),
+    ];
+    const hasSectionIndex = sectionLinks.length > 1;
+
+    return (
+        <div>
+            <header className={railGridClasses}>
+                {hero.portrait && <Portrait image={hero.portrait} />}
+                <div className={railContentClasses}>
+                    <h1 className="max-w-4xl text-4xl leading-[1.05] font-extrabold tracking-tight text-balance md:text-5xl xl:text-6xl">
+                        {meta.title}
+                    </h1>
+                    {!!meta.description && (
+                        <p className="text-brand-muted mt-6 max-w-2xl text-lg leading-8 text-pretty md:text-xl md:leading-9">
+                            {meta.description}
+                        </p>
+                    )}
+                    {hero.metaLines.length > 0 && (
+                        <div className="text-brand-muted [&_a]:text-brand-primary [&_a:hover]:text-brand-primaryHover mt-5 text-sm leading-6 [&_a]:underline [&_a]:decoration-1 [&_a]:underline-offset-[3px] [&>p]:mt-0 [&>p+p]:mt-1">
+                            {hero.metaLines}
+                        </div>
+                    )}
+                    {hero.callsToAction}
+                    {hero.extras.length > 0 && (
+                        <Prose className="mt-6 max-w-2xl">{hero.extras}</Prose>
+                    )}
+                </div>
+            </header>
+            {(sections.length > 0 || recentPosts.length > 0) && (
+                <div
+                    className={`border-brand-border mt-12 border-t pt-10 sm:mt-14 sm:pt-12 ${railGridClasses}`}
+                >
+                    {hasSectionIndex && <SectionIndex links={sectionLinks} />}
+                    <div className={railContentClasses}>
+                        {sections.map((section) => (
+                            <section
+                                key={section.id}
+                                id={section.id}
+                                aria-labelledby={`${section.id}-heading`}
+                                className={sectionClasses}
+                            >
+                                <h2
+                                    id={`${section.id}-heading`}
+                                    className={sectionHeadingClasses}
+                                >
+                                    {section.heading.props.children}
+                                </h2>
+                                <Prose className="mt-5 [&>p]:max-w-2xl">
+                                    {section.body}
+                                </Prose>
+                            </section>
+                        ))}
+                        {recentPosts.length > 0 && (
+                            <section
+                                id={recentPostsId}
+                                aria-labelledby={`${recentPostsId}-heading`}
+                                data-print-hidden=""
+                                className={sectionClasses}
+                            >
+                                <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+                                    <h2
+                                        id={`${recentPostsId}-heading`}
+                                        className={sectionHeadingClasses}
+                                    >
+                                        {recentPostsLabel}
+                                    </h2>
+                                    <Link
+                                        href="/blog"
+                                        className="text-brand-primary hover:text-brand-primaryHover text-sm font-medium transition-colors duration-100 hover:underline hover:underline-offset-4"
+                                    >
+                                        All posts
+                                    </Link>
+                                </div>
+                                <PostList
+                                    posts={recentPosts}
+                                    postTitleTag="h3"
+                                    className="mt-6"
+                                />
+                            </section>
+                        )}
+                    </div>
+                </div>
+            )}
+        </div>
+    );
+};
+
+export default HomeTemplate;
