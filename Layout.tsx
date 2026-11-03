@@ -3,6 +3,8 @@ import { Link } from "wouter";
 import classNames from "./classNames";
 import ModeSwitch from "./components/ModeSwitch";
 
+const currentYear = new Date().getFullYear();
+
 const mainNavigationLabel = "Main navigation";
 
 const isCurrentPath = (href: string, currentPath: string): boolean =>
@@ -157,7 +159,7 @@ const Layout = ({
             >
                 <div className="text-brand-muted mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-8 text-sm sm:px-6">
                     <p className="tabular-nums">
-                        © {new Date().getFullYear()} {site.name}
+                        © {currentYear} {site.name}
                     </p>
                     <p>
                         Built with{" "}
