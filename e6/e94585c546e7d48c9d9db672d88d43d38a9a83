@@ -1,0 +1,19 @@
+Layout.tsx
+  s_a8efbb04445385::t_06a6efd0c174b5 6-7,162
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "e6e94585c546e7d48c9d9db672d88d43d38a9a83",
+  "prompts": {},
+  "sessions": {
+    "s_a8efbb04445385": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e9e96e67-af6c-4fec-92b9-d9d9808b5bb7",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "adamjsturge <adamjsturge@gmail.com>"
+    }
+  }
+}
