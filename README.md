@@ -50,8 +50,10 @@ Everything in the body before the first `## ` heading belongs to the hero:
 From the first `## ` heading on, each heading opens a section that runs to the
 next one. Every section gets an `id` from its heading text (`## Earlier work`
 becomes `#earlier-work`), and on large screens a sticky index of those
-sections sits in the left column beside the content. If the site has posts, a
-final "Recent posts" section lists the three newest with a link to `/blog`.
+sections sits in the left column beside the content, marking the section being
+read with the same red stroke that marks the current page in the header nav.
+If the site has posts, a final "Recent posts" section lists the three newest
+with a link to `/blog`.
 
 A minimal resume page:
 
@@ -92,9 +94,9 @@ convention still renders as ordinary prose rather than failing.
 ### `buttons`
 
 A single `- [label](url)` list. The first link is the filled primary button;
-the rest are outlined. External links — which core renders with
-`target="_blank"` — get an ↗ marker, except `mailto:` links. Usable on any
-page.
+the rest sit on the surface colour with a hairline. External links — which
+core renders with `target="_blank"` — get an ↗ marker, except `mailto:` links.
+Usable on any page.
 
 ```md
 :::buttons
@@ -221,18 +223,25 @@ A site sets the default or turns a mode off in `nefantaris.json`:
 
 With one mode left the switch disappears.
 
-Every color in the components is one of the tokens below.
+Every color in the components is one of the tokens below. Three are set per
+mode; the rest are mixed from them with `color-mix()`, so changing a base
+colour carries through to every shade derived from it.
 
-| Token                | Use                                    | Light     | Dark      |
-| -------------------- | -------------------------------------- | --------- | --------- |
-| `brand-primary`      | Links, the primary button, focus rings | `#b8151e` | `#ff4d5a` |
-| `brand-primaryHover` | Hover state of the above               | `#8f1017` | `#ff6b76` |
-| `brand-onPrimary`    | Text on a `brand-primary` background   | `#ffffff` | `#16060a` |
-| `brand-text`         | Body text and headings                 | `#16181d` | `#ececea` |
-| `brand-muted`        | Secondary text, dates, labels          | `#5c626e` | `#9a9fa8` |
-| `brand-background`   | The page                               | `#f6f7f9` | `#0f1115` |
-| `brand-surface`      | Cards, chips, code, hover fills        | `#ffffff` | `#171a20` |
-| `brand-border`       | Hairlines                              | `#dcdfe3` | `#2a2f38` |
+| Token                | Use                                    | Light                      | Dark                      |
+| -------------------- | -------------------------------------- | -------------------------- | ------------------------- |
+| `brand-primary`      | Links, the primary button, focus rings | `#b8151e`                  | `#f9575a`                 |
+| `brand-text`         | Body text and headings                 | `#1c1a17`                  | `#ecebe6`                 |
+| `brand-background`   | The page                               | `#f8f7f4`                  | `#131211`                 |
+| `brand-primaryHover` | Hover state of the primary colour      | primary with 22% text      | primary with 22% text     |
+| `brand-onPrimary`    | Text on a `brand-primary` background   | `#ffffff`                  | the background            |
+| `brand-muted`        | Secondary text, dates, labels          | text at 68% on background  | text at 68% on background |
+| `brand-surface`      | Cards, chips, code, secondary buttons  | background lifted to white | background with 5% text   |
+| `brand-border`       | Hairlines                              | text at 14% on background  | text at 14% on background |
+
+The rest of the design is tokens too: `--font-sans` (Open Sans, bundled),
+`--radius-md` (`0.375rem`, every corner), `--container-page` (`80rem`, the
+header, content, and footer width), and `--container-measure` (`42rem`, the
+reading width of leads and body copy).
 
 A child theme changes the palette by shadowing `theme.css` and redefining the
 `--brand-*` custom properties on `:root` and `:root[data-mode="dark"]`. The
@@ -241,10 +250,13 @@ in the other.
 
 ## Print
 
-`theme.css` carries an `@media print` block: the header nav, mode switch,
-footer, section index, and button rows are hidden; the light tokens are
-forced in both modes; cards lose their background; and experience entries and
-cards never break across a page.
+`theme.css` carries an `@media print` block, and the dark tokens apply on
+screen only, so the resume always prints as ink on white paper. On the home
+page the site name becomes the masthead and the headline drops to a subtitle.
+The header nav, mode switch, footer, section index, recent posts, and card
+covers are hidden; button rows become one line of `Label address` text, with
+links to files under `/assets/` left out; and experience entries and cards
+never break across a page.
 
 ## Commands
 

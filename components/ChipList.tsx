@@ -19,10 +19,10 @@ const ChipList = ({ items, size, className }: ChipListProps) => (
             <li
                 key={index}
                 className={classNames(
-                    "border-brand-border bg-brand-surface text-brand-text mt-0 rounded-md border leading-5",
+                    "border-brand-border bg-brand-surface mt-0 rounded-md border leading-5",
                     size === "md"
-                        ? "px-2.5 py-1 text-sm"
-                        : "px-2 py-0.5 text-xs"
+                        ? "text-brand-text px-2.5 py-1 text-sm"
+                        : "text-brand-muted px-2 py-0.5 text-xs"
                 )}
             >
                 {item}

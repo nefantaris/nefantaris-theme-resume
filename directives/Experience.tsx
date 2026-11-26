@@ -18,8 +18,8 @@ const EntryMeta = ({ meta }: EntryMetaProps) => {
     const dates = breakIndex === -1 ? [] : nodes.slice(breakIndex + 1);
 
     return (
-        <div className="mt-1.5 flex flex-wrap gap-x-3 text-sm leading-6 sm:col-start-1 sm:row-span-2 sm:row-start-1 sm:mt-0 sm:block sm:pt-0.5">
-            <p className="text-brand-text [&_a]:text-brand-text [&_a:hover]:text-brand-primary mt-0 font-medium [&_a]:no-underline [&_a:hover]:underline">
+        <div className="mt-1 flex flex-wrap gap-x-3 text-sm leading-6 sm:col-start-1 sm:row-span-2 sm:row-start-1 sm:mt-0 sm:block sm:pt-0.5">
+            <p className="text-brand-text [&_a]:text-brand-text [&_a:hover]:text-brand-primary mt-0 font-medium [&_a]:no-underline [&_a]:transition-colors [&_a]:duration-100">
                 {company}
             </p>
             {dates.length > 0 && (
@@ -53,9 +53,9 @@ const ExperienceEntry = ({ entry }: ExperienceEntryProps) => {
     return (
         <article
             data-experience-entry=""
-            className="py-6 first:pt-0 last:pb-0 sm:grid sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-x-8"
+            className="py-6 first:pt-0 last:pb-0 sm:grid sm:grid-cols-[13rem_minmax(0,1fr)] sm:gap-x-8"
         >
-            <h3 className="mt-0 text-lg leading-snug font-semibold text-balance sm:col-start-2 sm:row-start-1">
+            <h3 className="mt-0 text-lg leading-7 font-semibold text-balance sm:col-start-2 sm:row-start-1">
                 {heading.props.children}
             </h3>
             {meta && isTag(meta, "p") && <EntryMeta meta={meta} />}

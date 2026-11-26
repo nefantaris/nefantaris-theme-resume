@@ -21,23 +21,23 @@ const PostTemplate = ({ meta, children }: TemplateProps) => (
                 />
             )}
         </div>
-        <header className={`mt-4 max-w-2xl lg:mt-0 ${railContentClasses}`}>
-            <h1 className="text-3xl leading-[1.1] font-extrabold tracking-tight text-balance md:text-4xl">
+        <header className={`max-w-measure mt-4 lg:mt-0 ${railContentClasses}`}>
+            <h1 className="text-3xl font-semibold text-balance md:text-4xl">
                 {meta.title}
             </h1>
             {!!meta.description && (
-                <p className="text-brand-muted mt-4 text-lg leading-8 text-pretty">
+                <p className="text-brand-muted mt-4 text-lg leading-7 text-pretty">
                     {meta.description}
                 </p>
             )}
         </header>
         <div
-            className={`border-brand-border mt-8 max-w-2xl border-t pt-8 ${railContentClasses}`}
+            className={`border-brand-border max-w-measure mt-8 border-t pt-8 ${railContentClasses}`}
         >
             <Prose>{children}</Prose>
         </div>
         <footer
-            className={`border-brand-border mt-12 max-w-2xl border-t pt-6 lg:hidden ${railContentClasses}`}
+            className={`border-brand-border max-w-measure mt-12 border-t pt-6 lg:hidden ${railContentClasses}`}
         >
             <Link href="/blog" className={backLinkClasses}>
                 <span aria-hidden="true">←</span>

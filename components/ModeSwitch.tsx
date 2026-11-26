@@ -1,6 +1,6 @@
 import type { Mode, ModeState } from "nefantaris";
 
-const iconClasses = "size-5";
+const iconClasses = "size-4.5";
 
 const SunIcon = () => (
     <svg
@@ -9,7 +9,7 @@ const SunIcon = () => (
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
-        strokeWidth={1.75}
+        strokeWidth={1.5}
         strokeLinecap="round"
         strokeLinejoin="round"
     >
@@ -25,7 +25,7 @@ const MoonIcon = () => (
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
-        strokeWidth={1.75}
+        strokeWidth={1.5}
         strokeLinecap="round"
         strokeLinejoin="round"
     >

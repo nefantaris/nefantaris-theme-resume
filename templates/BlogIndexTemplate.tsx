@@ -28,16 +28,16 @@ const BlogIndexTemplate = ({ meta, posts, children }: TemplateProps) => {
     return (
         <div>
             <header className="max-w-3xl">
-                <h1 className="text-3xl leading-[1.1] font-extrabold tracking-tight text-balance md:text-4xl">
+                <h1 className="text-3xl font-semibold text-balance md:text-4xl">
                     {meta.title}
                 </h1>
                 {!!meta.description && (
-                    <p className="text-brand-muted mt-5 max-w-2xl text-lg leading-8 text-pretty md:text-xl md:leading-9">
+                    <p className="text-brand-muted max-w-measure mt-4 text-lg leading-7 text-pretty md:text-xl md:leading-8">
                         {meta.description}
                     </p>
                 )}
                 {hasBody && (
-                    <Prose className="mt-6 max-w-2xl">{children}</Prose>
+                    <Prose className="max-w-measure mt-6">{children}</Prose>
                 )}
             </header>
             {postsByYear.length ? (
@@ -49,7 +49,7 @@ const BlogIndexTemplate = ({ meta, posts, children }: TemplateProps) => {
                     >
                         <h2
                             id={`posts-${group.year}`}
-                            className="text-2xl font-bold tracking-tight tabular-nums"
+                            className="text-2xl leading-8 font-semibold tabular-nums"
                         >
                             {group.year}
                         </h2>
@@ -64,7 +64,7 @@ const BlogIndexTemplate = ({ meta, posts, children }: TemplateProps) => {
                 ))
             ) : (
                 <p className="text-brand-muted border-brand-border mt-12 border-t pt-8">
-                    No posts yet.
+                    No posts yet
                 </p>
             )}
         </div>

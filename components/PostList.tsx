@@ -30,7 +30,7 @@ const PostList = ({
                             className="text-brand-muted block text-sm leading-7 tabular-nums"
                         />
                         <div>
-                            <PostTitleTag className="text-lg leading-7 font-semibold tracking-tight">
+                            <PostTitleTag className="text-lg leading-7 font-semibold text-balance">
                                 <Link
                                     href={post.route}
                                     className="hover:text-brand-primary transition-colors duration-100"

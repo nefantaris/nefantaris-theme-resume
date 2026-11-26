@@ -12,6 +12,7 @@ import {
 } from "../components/contentNodes";
 
 const threeColumnMinimum = 3;
+const columnsPerRow = 3;
 
 type CardProps = {
     entry: ContentGroup;
@@ -40,7 +41,7 @@ const Card = ({ entry }: CardProps) => {
             )}
             <div className="flex grow flex-col p-5">
                 {heading && (
-                    <h3 className="mt-0 text-lg leading-snug font-semibold text-balance">
+                    <h3 className="mt-0 text-lg leading-7 font-semibold text-balance">
                         {heading.props.children}
                     </h3>
                 )}
@@ -61,7 +62,7 @@ const Card = ({ entry }: CardProps) => {
                 {linkList && (
                     <ul
                         data-external-links=""
-                        className="[&_a]:text-brand-primary [&_a:hover]:text-brand-primaryHover mt-auto flex list-none flex-wrap gap-x-4 gap-y-1 pt-5 pl-0 text-sm font-medium [&_a]:no-underline [&_a:hover]:underline [&_a:hover]:decoration-1 [&_a:hover]:underline-offset-4 [&>li]:mt-0 [&>li]:pl-0"
+                        className="[&_a]:text-brand-text [&_a:hover]:text-brand-primary mt-auto flex list-none flex-wrap gap-x-4 gap-y-1 pt-5 pl-0 text-sm font-medium [&_a]:no-underline [&_a]:transition-colors [&_a]:duration-100 [&>li]:mt-0 [&>li]:pl-0"
                     >
                         {childElements(linkList)}
                     </ul>
@@ -73,13 +74,16 @@ const Card = ({ entry }: CardProps) => {
 
 const Cards = ({ children }: PropsWithChildren) => {
     const entries = groupAtHeading(flattenChildren(children), "h3");
+    const hasThreeColumns =
+        entries.length >= threeColumnMinimum &&
+        entries.length % columnsPerRow !== 1;
 
     return (
         <div
             data-cards=""
             className={classNames(
                 "mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2",
-                entries.length >= threeColumnMinimum && "lg:grid-cols-3"
+                hasThreeColumns && "lg:grid-cols-3"
             )}
         >
             {entries.map((entry, index) => (

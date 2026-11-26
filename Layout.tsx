@@ -61,7 +61,7 @@ const PrimaryNav = ({ nav, currentPath }: PrimaryNavProps) => (
                         currentPath={currentPath}
                         isActive={isWithinBranch(item, currentPath)}
                         className="inline-block py-1 text-sm font-medium"
-                        activeClassName="text-brand-text decoration-brand-primary underline decoration-2 underline-offset-[7px]"
+                        activeClassName="text-brand-text decoration-brand-primary underline decoration-2 underline-offset-8"
                     />
                 </li>
             ))}
@@ -82,7 +82,7 @@ const SectionNav = ({ branch, items, currentPath }: SectionNavProps) => (
     >
         <nav
             aria-label={`${branch.label} section`}
-            className="mx-auto max-w-7xl px-4 sm:px-6"
+            className="max-w-page mx-auto px-4 sm:px-6"
         >
             <ul className="flex flex-wrap items-center gap-x-6">
                 {items.map((child) => (
@@ -125,10 +125,11 @@ const Layout = ({
                 Skip to main content
             </a>
             <header className="border-brand-border border-b">
-                <div className="mx-auto flex min-h-16 max-w-7xl flex-wrap items-center justify-between gap-x-8 gap-y-2 px-4 py-3 sm:px-6">
+                <div className="max-w-page mx-auto flex min-h-16 flex-wrap items-center justify-between gap-x-8 gap-y-2 px-4 py-3 sm:px-6">
                     <Link
                         href="/"
-                        className="hover:text-brand-primary text-base font-bold tracking-tight transition-colors duration-100"
+                        data-site-name=""
+                        className="hover:text-brand-primary text-base font-semibold transition-colors duration-100"
                     >
                         {site.name}
                     </Link>
@@ -149,7 +150,7 @@ const Layout = ({
             </header>
             <main
                 id="main-content"
-                className="mx-auto w-full max-w-7xl grow px-4 py-10 sm:px-6 sm:py-14"
+                className="max-w-page mx-auto w-full grow px-4 py-10 sm:px-6 sm:py-14"
             >
                 {children}
             </main>
@@ -157,7 +158,7 @@ const Layout = ({
                 data-print-hidden=""
                 className="border-brand-border border-t"
             >
-                <div className="text-brand-muted mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-8 text-sm sm:px-6">
+                <div className="text-brand-muted max-w-page mx-auto flex flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-8 text-sm sm:px-6">
                     <p className="tabular-nums">
                         © {currentYear} {site.name}
                     </p>
