@@ -10,10 +10,302 @@
         "blogIndex": "templates/BlogIndexTemplate.tsx"
     },
     "directives": {
-        "buttons": "directives/Buttons.tsx",
-        "skills": "directives/Skills.tsx",
-        "experience": "directives/Experience.tsx",
-        "cards": "directives/Cards.tsx"
+        "buttons": {
+            "path": "directives/Buttons.tsx",
+            "label": "Buttons",
+            "description": "A row of link buttons, one per list item. The first is the filled main button and the rest are outlined. On a printed copy the row becomes a line of addresses, leaving out links to uploaded files.",
+            "body": "markdown",
+            "placeholder": "- [Email me](mailto:you@example.com)\n- [LinkedIn](https://www.linkedin.com/in/your-name)\n- [GitHub](https://github.com/your-name)\n- [Portfolio](https://example.com)"
+        },
+        "skills": {
+            "path": "directives/Skills.tsx",
+            "label": "Skills",
+            "description": "A list shown as a wrapping row of tags, one skill per list item. Any paragraph after the list appears below the tags.",
+            "body": "markdown",
+            "placeholder": "- Product strategy\n- User research\n- Roadmapping\n- Data analysis\n- SQL\n- Figma\n- A/B testing\n- Public speaking\n\nFluent in English and Spanish, with working French."
+        },
+        "experience": {
+            "path": "directives/Experience.tsx",
+            "label": "Experience",
+            "description": "Jobs or roles, newest first. Each one is a ### job title, then the company and the dates on two lines, then a list of highlights. Entries are kept whole on a printed page.",
+            "body": "markdown",
+            "placeholder": "### Senior Product Manager\n[Contoso](https://example.com)\\\nMar 2022 — present\n\n- Lead a team of six that ships the mobile app's checkout and payments.\n- Raised checkout conversion by 18% with a shorter, three-step flow.\n- Run quarterly planning with design, engineering, and support.\n\n### Product Manager\nFabrikam\\\nJun 2019 — Feb 2022\n\n- Owned onboarding for 40,000 new customers a month.\n- Started weekly customer interviews across the product team.\n\n### Business Analyst\nNorthwind Traders\\\nAug 2017 — May 2019\n\n- Built the weekly sales report every regional manager works from."
+        },
+        "cards": {
+            "path": "directives/Cards.tsx",
+            "label": "Cards",
+            "description": "Projects or interests as a grid of cards, each starting at a ### title. A card can open with a cover image and hold a short description, a row of tags written in `backticks`, and a list of links at the bottom.",
+            "body": "markdown",
+            "placeholder": "### Faster checkout\n\nA three-step checkout for a mobile shop, tested with forty customers before launch. Conversion rose 18% in the first quarter.\n\n`Research` `Prototyping` `A/B testing`\n\n- [Case study](https://example.com)\n\n### Plain-language help pages\n\nTwo hundred help articles rewritten in plain language, which cut support tickets by a third.\n\n`Writing` `Analytics`\n\n- [Before and after](https://example.com)\n- [Write-up](https://example.com)"
+        }
     },
-    "modes": ["light", "dark"]
+    "modes": ["light", "dark"],
+    "parts": {
+        "site-header": {
+            "label": "Header",
+            "description": "The bar across the top of every page, holding the site name, the navigation, and the light and dark switch."
+        },
+        "site-name": {
+            "label": "Site name",
+            "description": "The site name at the start of the header. On a printed Resume it is the large name at the top."
+        },
+        "nav": {
+            "label": "Navigation",
+            "description": "The links in the header."
+        },
+        "subnav": {
+            "label": "Second navigation row",
+            "description": "The row of links under the header on pages that belong to a navigation link with links of its own."
+        },
+        "main": {
+            "label": "Main area",
+            "description": "Everything between the header and the footer."
+        },
+        "page-header": {
+            "label": "Page title",
+            "description": "The title and summary at the top of a page and of the blog."
+        },
+        "content": {
+            "label": "Page content",
+            "description": "The text written in a page or a post. On the Resume, the text under each section title, and any list or other block in the introduction."
+        },
+        "hero": {
+            "label": "Introduction",
+            "description": "The top of the Resume, before the first section: the photo, the headline, the summary, the short lines under it, and the buttons."
+        },
+        "headline": {
+            "label": "Headline",
+            "description": "The largest line at the top of the Resume, from the page title. On a printed Resume it sits under the name."
+        },
+        "portrait": {
+            "label": "Portrait photo",
+            "description": "The photo at the top of the Resume."
+        },
+        "section-index": {
+            "label": "List of sections",
+            "description": "The section titles that stay in view beside the Resume on a wide screen."
+        },
+        "resume-section": {
+            "label": "Resume section",
+            "description": "Each section of the Resume, from its title to the next one, Recent posts included."
+        },
+        "section-title": {
+            "label": "Section title",
+            "description": "The title of each section of the Resume."
+        },
+        "experience": {
+            "label": "Experience",
+            "description": "An Experience block: the whole list of jobs."
+        },
+        "experience-entry": {
+            "label": "Job",
+            "description": "One job or role in an Experience block."
+        },
+        "skills": {
+            "label": "Skills",
+            "description": "A Skills block."
+        },
+        "tag": {
+            "label": "Tag",
+            "description": "One tag in a Skills block or on a card."
+        },
+        "cards": {
+            "label": "Cards",
+            "description": "A Cards block: the grid that holds the cards."
+        },
+        "card": {
+            "label": "Card",
+            "description": "One card in a Cards block."
+        },
+        "buttons": {
+            "label": "Buttons",
+            "description": "A Buttons block: the row of buttons."
+        },
+        "button": {
+            "label": "Button",
+            "description": "One button in a Buttons block. The first is the filled main button."
+        },
+        "post-list": {
+            "label": "Post list",
+            "description": "A list of blog posts, on the blog and at the end of the Resume."
+        },
+        "post-header": {
+            "label": "Post title",
+            "description": "The title and summary at the top of a blog post."
+        },
+        "sidebar": {
+            "label": "Post side column",
+            "description": "The link back to the blog and the date beside a blog post. On a phone they sit above the title."
+        },
+        "site-footer": {
+            "label": "Footer",
+            "description": "The bar along the bottom of every page."
+        }
+    },
+    "settings": {
+        "accentColor": {
+            "type": "color",
+            "label": "Accent colour",
+            "description": "Links, the main button, the marker on the section being read, and focus outlines. The main button puts white text on it in the light look and background-coloured text in the dark look, so keep it dark enough and light enough for each.",
+            "group": "Colours",
+            "css": "--brand-primary",
+            "default": { "light": "#b8151e", "dark": "#f9575a" }
+        },
+        "textColor": {
+            "type": "color",
+            "label": "Text colour",
+            "description": "Headings and paragraphs. Secondary text, dividing lines, and hover shades are mixed from this and the background.",
+            "group": "Colours",
+            "css": "--brand-text",
+            "default": { "light": "#1c1a17", "dark": "#ecebe6" }
+        },
+        "backgroundColor": {
+            "type": "color",
+            "label": "Background colour",
+            "description": "The page. Cards, tags, and outlined buttons sit on a shade lifted from it. A printed copy is always on white paper.",
+            "group": "Colours",
+            "css": "--brand-background",
+            "default": { "light": "#f8f7f4", "dark": "#131211" }
+        },
+        "font": {
+            "type": "select",
+            "label": "Font",
+            "description": "Open Sans comes with the theme. The others use fonts already on the visitor's device, so they look slightly different on Mac, Windows, and phones.",
+            "group": "Typography",
+            "css": "--font-sans",
+            "options": [
+                {
+                    "value": "open-sans",
+                    "label": "Open Sans",
+                    "css": "\"Open Sans\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif"
+                },
+                {
+                    "value": "system",
+                    "label": "The device's own sans-serif",
+                    "css": "system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif"
+                },
+                {
+                    "value": "humanist",
+                    "label": "Humanist sans-serif (Gill Sans, Calibri)",
+                    "css": "Seravek, \"Gill Sans Nova\", Ubuntu, Calibri, \"DejaVu Sans\", source-sans-pro, sans-serif"
+                },
+                {
+                    "value": "book-serif",
+                    "label": "Book serif (Charter, Cambria)",
+                    "css": "Charter, \"Bitstream Charter\", \"Sitka Text\", Cambria, serif"
+                },
+                {
+                    "value": "old-style-serif",
+                    "label": "Old-style serif (Palatino)",
+                    "css": "\"Iowan Old Style\", \"Palatino Linotype\", \"URW Palladio L\", P052, serif"
+                }
+            ],
+            "default": "open-sans"
+        },
+        "headingWeight": {
+            "type": "select",
+            "label": "Heading weight",
+            "description": "How heavy the site name, headline, section titles, job titles, and card titles are.",
+            "group": "Typography",
+            "css": "--font-weight-heading",
+            "options": [
+                { "value": "light", "label": "Light", "css": "300" },
+                { "value": "regular", "label": "Regular", "css": "400" },
+                { "value": "medium", "label": "Medium", "css": "500" },
+                { "value": "semibold", "label": "Semibold", "css": "600" },
+                { "value": "bold", "label": "Bold", "css": "700" }
+            ],
+            "default": "semibold"
+        },
+        "corners": {
+            "type": "select",
+            "label": "Corners",
+            "description": "The corners of buttons, cards, tags, code, and photos.",
+            "group": "Shape and width",
+            "css": "--radius-md",
+            "options": [
+                { "value": "square", "label": "Square", "css": "0" },
+                {
+                    "value": "slightly-rounded",
+                    "label": "Slightly rounded",
+                    "css": "0.375rem"
+                },
+                { "value": "rounded", "label": "Rounded", "css": "0.75rem" }
+            ],
+            "default": "slightly-rounded"
+        },
+        "pageWidth": {
+            "type": "select",
+            "label": "Page width",
+            "description": "How wide the header, the page, and the footer can grow on a large screen.",
+            "group": "Shape and width",
+            "css": "--container-page",
+            "options": [
+                { "value": "narrow", "label": "Narrow", "css": "64rem" },
+                { "value": "medium", "label": "Medium", "css": "72rem" },
+                { "value": "wide", "label": "Wide", "css": "80rem" }
+            ],
+            "default": "wide"
+        },
+        "lineLength": {
+            "type": "select",
+            "label": "Line length",
+            "description": "How long a line of paragraph text can run before it wraps.",
+            "group": "Shape and width",
+            "css": "--container-measure",
+            "options": [
+                { "value": "short", "label": "Short", "css": "36rem" },
+                { "value": "medium", "label": "Medium", "css": "42rem" },
+                { "value": "long", "label": "Long", "css": "48rem" }
+            ],
+            "default": "medium"
+        },
+        "portrait": {
+            "type": "select",
+            "label": "Portrait photo",
+            "description": "The photo at the top of the Resume: the first image before the first section heading. Some employers prefer a printed Resume without one.",
+            "group": "Resume",
+            "options": [
+                {
+                    "value": "everywhere",
+                    "label": "On screen and in print"
+                },
+                { "value": "screen", "label": "On screen only" },
+                { "value": "hidden", "label": "Hidden" }
+            ],
+            "default": "everywhere"
+        },
+        "showSectionIndex": {
+            "type": "boolean",
+            "label": "Show the list of sections",
+            "description": "On a wide screen, the Resume's section titles stay in view beside it and mark the one being read.",
+            "group": "Resume",
+            "default": true
+        },
+        "experienceDates": {
+            "type": "select",
+            "label": "Company and dates in Experience",
+            "description": "Where each job's company and dates sit. On a phone they are always under the job title.",
+            "group": "Resume",
+            "options": [
+                {
+                    "value": "column",
+                    "label": "In a column to the left"
+                },
+                {
+                    "value": "right",
+                    "label": "Dates on the right, company under the title"
+                },
+                { "value": "below", "label": "Under the job title" }
+            ],
+            "default": "column"
+        },
+        "showRecentPosts": {
+            "type": "boolean",
+            "label": "List recent posts on the Resume",
+            "description": "Ends the Resume with the three newest blog posts and a link to the rest, when the site has any.",
+            "group": "Resume",
+            "default": true
+        }
+    }
 }

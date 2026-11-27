@@ -8,9 +8,9 @@ import type {
     ContentGroup,
 } from "../components/contentNodes";
 import {
-    flattenChildren,
+    childNodes,
     groupAtHeading,
-    isElement,
+    isBlock,
     isTag,
     slugify,
     soleImageOf,
@@ -19,7 +19,6 @@ import {
 import PostList from "../components/PostList";
 import Prose from "../components/Prose";
 import { railContentClasses, railGridClasses } from "../components/railGrid";
-import Buttons from "../directives/Buttons";
 
 const recentPostLimit = 3;
 const recentPostsId = "recent-posts";
@@ -76,7 +75,7 @@ const classifyHero = (nodes: ContentChild[]): Hero => {
         const image = soleImageOf(node);
         if (image && hero.portrait === undefined) {
             hero.portrait = image;
-        } else if (isElement(node) && node.type === Buttons) {
+        } else if (isBlock(node, "buttons")) {
             hero.callsToAction.push(node);
         } else if (isTag(node, "p")) {
             hero.metaLines.push(node);
@@ -89,10 +88,16 @@ const classifyHero = (nodes: ContentChild[]): Hero => {
 
 type PortraitProps = {
     image: ContentElement;
+    isPrinted: boolean;
 };
 
-const Portrait = ({ image }: PortraitProps) => (
-    <div data-portrait="" className="mb-8 lg:mb-0">
+const Portrait = ({ image, isPrinted }: PortraitProps) => (
+    <div
+        data-part="portrait"
+        data-portrait=""
+        data-print-hidden={isPrinted ? undefined : ""}
+        className="mb-8 lg:mb-0"
+    >
         <img
             src={image.props.src}
             alt={image.props.alt ?? ""}
@@ -164,6 +169,7 @@ const SectionIndex = ({ links }: SectionIndexProps) => {
     return (
         <nav
             aria-label={sectionsNavigationLabel}
+            data-part="section-index"
             data-print-hidden=""
             className="hidden lg:sticky lg:top-10 lg:block lg:self-start"
         >
@@ -194,10 +200,10 @@ const SectionIndex = ({ links }: SectionIndexProps) => {
 const sectionClasses =
     "border-brand-border mt-14 border-t pt-8 first:mt-0 first:border-t-0 first:pt-0";
 
-const sectionHeadingClasses = "text-2xl leading-8 font-semibold text-balance";
+const sectionHeadingClasses = "text-2xl leading-8 font-heading text-balance";
 
-const HomeTemplate = ({ meta, posts, children }: TemplateProps) => {
-    const nodes = flattenChildren(children);
+const HomeTemplate = ({ meta, posts, settings, children }: TemplateProps) => {
+    const nodes = childNodes(children);
     const firstSectionIndex = nodes.findIndex((node) => isTag(node, "h2"));
     const heroNodes =
         firstSectionIndex === -1 ? nodes : nodes.slice(0, firstSectionIndex);
@@ -205,23 +211,32 @@ const HomeTemplate = ({ meta, posts, children }: TemplateProps) => {
         firstSectionIndex === -1 ? [] : nodes.slice(firstSectionIndex);
     const hero = classifyHero(heroNodes);
     const sections = toSections(groupAtHeading(sectionNodes, "h2"));
-    const recentPosts = posts.slice(0, recentPostLimit);
+    const recentPosts = settings.showRecentPosts
+        ? posts.slice(0, recentPostLimit)
+        : [];
     const sectionLinks: SectionLink[] = [
         ...sections.map(({ id, label }) => ({ id, label })),
         ...(recentPosts.length
             ? [{ id: recentPostsId, label: recentPostsLabel }]
             : []),
     ];
-    const hasSectionIndex = sectionLinks.length > 1;
+    const hasSectionIndex =
+        settings.showSectionIndex && sectionLinks.length > 1;
 
     return (
         <div>
-            <header className={railGridClasses}>
-                {hero.portrait && <Portrait image={hero.portrait} />}
+            <header data-part="hero" className={railGridClasses}>
+                {hero.portrait && settings.portrait !== "hidden" && (
+                    <Portrait
+                        image={hero.portrait}
+                        isPrinted={settings.portrait === "everywhere"}
+                    />
+                )}
                 <div className={railContentClasses}>
                     <h1
+                        data-part="headline"
                         data-headline=""
-                        className="max-w-4xl text-4xl leading-11 font-semibold text-balance md:text-5xl md:leading-13 md:tracking-tight"
+                        className="font-heading max-w-4xl text-4xl leading-11 text-balance md:text-5xl md:leading-13 md:tracking-tight"
                     >
                         {meta.title}
                     </h1>
@@ -237,7 +252,10 @@ const HomeTemplate = ({ meta, posts, children }: TemplateProps) => {
                     )}
                     {hero.callsToAction}
                     {hero.extras.length > 0 && (
-                        <Prose className="max-w-measure mt-6">
+                        <Prose
+                            data-part="content"
+                            className="max-w-measure mt-6"
+                        >
                             {hero.extras}
                         </Prose>
                     )}
@@ -254,15 +272,20 @@ const HomeTemplate = ({ meta, posts, children }: TemplateProps) => {
                                 key={section.id}
                                 id={section.id}
                                 aria-labelledby={`${section.id}-heading`}
+                                data-part="resume-section"
                                 className={sectionClasses}
                             >
                                 <h2
                                     id={`${section.id}-heading`}
+                                    data-part="section-title"
                                     className={sectionHeadingClasses}
                                 >
                                     {section.heading.props.children}
                                 </h2>
-                                <Prose className="[&>p]:max-w-measure mt-4">
+                                <Prose
+                                    data-part="content"
+                                    className="[&>p]:max-w-measure mt-4"
+                                >
                                     {section.body}
                                 </Prose>
                             </section>
@@ -271,12 +294,14 @@ const HomeTemplate = ({ meta, posts, children }: TemplateProps) => {
                             <section
                                 id={recentPostsId}
                                 aria-labelledby={`${recentPostsId}-heading`}
+                                data-part="resume-section"
                                 data-print-hidden=""
                                 className={sectionClasses}
                             >
                                 <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
                                     <h2
                                         id={`${recentPostsId}-heading`}
+                                        data-part="section-title"
                                         className={sectionHeadingClasses}
                                     >
                                         {recentPostsLabel}

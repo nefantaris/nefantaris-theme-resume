@@ -12,8 +12,10 @@ one or two clean pages, and hold up in light and dark.
 - Pages: home (the resume), blog index, post, generic content page, 404
 - Directives the resume page is written with: `buttons`, `skills`,
   `experience`, `cards`
-- Light and dark modes on the shared `brand-*` tokens, so a child theme can
-  swap the palette by shadowing `theme.css`
+- Light and dark modes on the shared `brand-*` tokens
+- Theme settings for colours, type, corners, widths, and the Resume's own
+  layout switches, and a block schema for every directive, so someone who
+  never opens the code can restyle the site and insert blocks from the editor
 - Print styles for the resume page
 - No plugins required
 

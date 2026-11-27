@@ -18,6 +18,7 @@ const ChipList = ({ items, size, className }: ChipListProps) => (
         {items.map((item, index) => (
             <li
                 key={index}
+                data-part="tag"
                 className={classNames(
                     "border-brand-border bg-brand-surface mt-0 rounded-md border leading-5",
                     size === "md"

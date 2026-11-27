@@ -6,7 +6,7 @@ const NotFoundTemplate = ({ site }: NotFoundProps) => (
     <section className={railGridClasses}>
         <p className="text-brand-muted text-sm leading-6 tabular-nums">404</p>
         <div className={`max-w-measure mt-3 lg:mt-0 ${railContentClasses}`}>
-            <h1 className="text-3xl font-semibold text-balance md:text-4xl">
+            <h1 className="font-heading text-3xl text-balance md:text-4xl">
                 Page not found
             </h1>
             <p className="text-brand-muted mt-4 text-lg leading-7 text-pretty">

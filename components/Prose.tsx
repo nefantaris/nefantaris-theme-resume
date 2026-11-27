@@ -12,17 +12,17 @@ const proseClasses = [
     "[:where(&)_a]:underline [:where(&)_a]:decoration-1",
     "[:where(&)_a]:underline-offset-3",
     "[:where(&)_a:hover]:text-brand-primaryHover [:where(&)_a:hover]:decoration-2",
-    "[:where(&)_h1]:mt-12 [:where(&)_h1]:text-3xl [:where(&)_h1]:font-semibold",
+    "[:where(&)_h1]:mt-12 [:where(&)_h1]:text-3xl [:where(&)_h1]:font-heading",
     "[:where(&)_h2]:border-brand-border [:where(&)_h2]:mt-12",
     "[:where(&)_h2]:border-t [:where(&)_h2]:pt-8 [:where(&)_h2]:text-2xl",
-    "[:where(&)_h2]:leading-8 [:where(&)_h2]:font-semibold",
+    "[:where(&)_h2]:leading-8 [:where(&)_h2]:font-heading",
     "[:where(&)>h2:first-child]:border-t-0 [:where(&)>h2:first-child]:pt-0",
     "[:where(&)_h3]:mt-8 [:where(&)_h3]:text-lg [:where(&)_h3]:leading-7",
-    "[:where(&)_h3]:font-semibold",
-    "[:where(&)_h4]:mt-6 [:where(&)_h4]:text-base [:where(&)_h4]:font-semibold",
-    "[:where(&)_h5]:mt-6 [:where(&)_h5]:text-base [:where(&)_h5]:font-semibold",
+    "[:where(&)_h3]:font-heading",
+    "[:where(&)_h4]:mt-6 [:where(&)_h4]:text-base [:where(&)_h4]:font-heading",
+    "[:where(&)_h5]:mt-6 [:where(&)_h5]:text-base [:where(&)_h5]:font-heading",
     "[:where(&)_h6]:text-brand-muted [:where(&)_h6]:mt-6 [:where(&)_h6]:text-sm",
-    "[:where(&)_h6]:font-semibold",
+    "[:where(&)_h6]:font-heading",
     "[:where(&)_h2+h3]:mt-5 [:where(&)_h3+h4]:mt-3 [:where(&)_h4+h5]:mt-3",
     "[:where(&)_h5+h6]:mt-3",
     "[:where(&)_h1+p]:mt-4 [:where(&)_h2+p]:mt-4 [:where(&)_h3+p]:mt-2",
@@ -88,16 +88,19 @@ const proseClasses = [
     "[:where(&)_[data-footnotes]_h2]:border-t-0",
     "[:where(&)_[data-footnotes]_h2]:pt-0",
     "[:where(&)_[data-footnotes]_h2]:text-sm",
-    "[:where(&)_[data-footnotes]_h2]:font-semibold",
+    "[:where(&)_[data-footnotes]_h2]:font-heading",
     "[:where(&)_[data-footnotes]_ol]:mt-3 [:where(&)_[data-footnotes]_p]:mt-2",
 ].join(" ");
 
 type ProseProps = PropsWithChildren<{
     className?: string;
+    "data-part"?: "content";
 }>;
 
-const Prose = ({ className, children }: ProseProps) => (
-    <div className={classNames(proseClasses, className)}>{children}</div>
+const Prose = ({ className, "data-part": part, children }: ProseProps) => (
+    <div data-part={part} className={classNames(proseClasses, className)}>
+        {children}
+    </div>
 );
 
 export default Prose;

@@ -53,6 +53,7 @@
 @theme {
     --font-sans:
         "Open Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --font-weight-heading: 600;
 
     --radius-md: 0.375rem;
 
@@ -73,6 +74,9 @@
     --color-brand-background: var(--brand-background);
     --color-brand-surface: var(--brand-surface);
     --color-brand-border: var(--brand-border);
+
+    --color-brand-danger: var(--brand-danger);
+    --color-brand-onDanger: var(--brand-on-danger);
 }
 
 @layer base {
@@ -104,6 +108,9 @@
             var(--brand-text) 14%,
             var(--brand-background)
         );
+
+        --brand-danger: #b42318;
+        --brand-on-danger: #ffffff;
     }
 
     @media screen {
@@ -120,6 +127,9 @@
                 var(--brand-text) 5%,
                 var(--brand-background)
             );
+
+            --brand-danger: #fda29b;
+            --brand-on-danger: var(--brand-background);
         }
     }
 
@@ -182,7 +192,7 @@
     [data-template="home"] [data-site-name] {
         font-size: 2.25rem;
         line-height: 1.1;
-        font-weight: 600;
+        font-weight: var(--font-weight-heading);
     }
 
     [data-headline] {

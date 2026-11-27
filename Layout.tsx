@@ -52,7 +52,7 @@ type PrimaryNavProps = {
 };
 
 const PrimaryNav = ({ nav, currentPath }: PrimaryNavProps) => (
-    <nav aria-label={mainNavigationLabel} data-print-hidden="">
+    <nav aria-label={mainNavigationLabel} data-part="nav" data-print-hidden="">
         <ul className="flex flex-wrap items-center gap-x-5 sm:gap-x-6">
             {nav.map((item) => (
                 <li key={item.href}>
@@ -77,6 +77,7 @@ type SectionNavProps = {
 
 const SectionNav = ({ branch, items, currentPath }: SectionNavProps) => (
     <div
+        data-part="subnav"
         data-print-hidden=""
         className="border-brand-border bg-brand-surface border-t"
     >
@@ -124,12 +125,16 @@ const Layout = ({
             >
                 Skip to main content
             </a>
-            <header className="border-brand-border border-b">
+            <header
+                data-part="site-header"
+                className="border-brand-border border-b"
+            >
                 <div className="max-w-page mx-auto flex min-h-16 flex-wrap items-center justify-between gap-x-8 gap-y-2 px-4 py-3 sm:px-6">
                     <Link
                         href="/"
+                        data-part="site-name"
                         data-site-name=""
-                        className="hover:text-brand-primary text-base font-semibold transition-colors duration-100"
+                        className="hover:text-brand-primary font-heading text-base transition-colors duration-100"
                     >
                         {site.name}
                     </Link>
@@ -150,11 +155,13 @@ const Layout = ({
             </header>
             <main
                 id="main-content"
+                data-part="main"
                 className="max-w-page mx-auto w-full grow px-4 py-10 sm:px-6 sm:py-14"
             >
                 {children}
             </main>
             <footer
+                data-part="site-footer"
                 data-print-hidden=""
                 className="border-brand-border border-t"
             >

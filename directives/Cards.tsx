@@ -1,10 +1,10 @@
-import type { PropsWithChildren } from "react";
+import type { DirectiveProps } from "nefantaris";
 import classNames from "../classNames";
 import ChipList from "../components/ChipList";
 import type { ContentGroup } from "../components/contentNodes";
 import {
     childElements,
-    flattenChildren,
+    childNodes,
     groupAtHeading,
     isCodeRow,
     isLinkList,
@@ -31,6 +31,7 @@ const Card = ({ entry }: CardProps) => {
 
     return (
         <article
+            data-part="card"
             data-card=""
             className="border-brand-border bg-brand-surface flex flex-col overflow-hidden rounded-md border"
         >
@@ -41,7 +42,7 @@ const Card = ({ entry }: CardProps) => {
             )}
             <div className="flex grow flex-col p-5">
                 {heading && (
-                    <h3 className="mt-0 text-lg leading-7 font-semibold text-balance">
+                    <h3 className="font-heading mt-0 text-lg leading-7 text-balance">
                         {heading.props.children}
                     </h3>
                 )}
@@ -72,14 +73,15 @@ const Card = ({ entry }: CardProps) => {
     );
 };
 
-const Cards = ({ children }: PropsWithChildren) => {
-    const entries = groupAtHeading(flattenChildren(children), "h3");
+const Cards = ({ children }: DirectiveProps) => {
+    const entries = groupAtHeading(childNodes(children), "h3");
     const hasThreeColumns =
         entries.length >= threeColumnMinimum &&
         entries.length % columnsPerRow !== 1;
 
     return (
         <div
+            data-part="cards"
             data-cards=""
             className={classNames(
                 "mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2",

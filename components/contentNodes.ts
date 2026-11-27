@@ -1,6 +1,6 @@
+import type { DirectiveProps } from "nefantaris";
 import type { ReactElement, ReactNode } from "react";
-import { Children, Fragment, isValidElement } from "react";
-import { Link } from "wouter";
+import { Children, isValidElement } from "react";
 
 export type ContentProps = {
     children?: ReactNode;
@@ -9,6 +9,7 @@ export type ContentProps = {
     href?: string;
     target?: string;
     "data-print-href"?: string;
+    "data-part"?: string;
 };
 
 export type ContentElement = ReactElement<ContentProps>;
@@ -27,20 +28,23 @@ export const isTag = (child: ReactNode, tag: string): child is ContentElement =>
     isElement(child) && child.type === tag;
 
 export const isAnchor = (child: ReactNode): child is ContentElement =>
-    isTag(child, "a") || (isElement(child) && child.type === Link);
+    isElement(child) && typeof child.props.href === "string";
+
+export const isBlock = (
+    child: ReactNode,
+    directive: string
+): child is ReactElement<DirectiveProps> =>
+    isValidElement<DirectiveProps>(child) &&
+    child.props.directive === directive;
 
 const isBlankText = (child: ContentChild): boolean =>
     typeof child === "string" && child.trim() === "";
 
-export const flattenChildren = (children: ReactNode): ContentChild[] =>
-    Children.toArray(children).flatMap((child) =>
-        isElement(child) && child.type === Fragment
-            ? flattenChildren(child.props.children)
-            : [child]
-    );
+export const childNodes = (children: ReactNode): ContentChild[] =>
+    Children.toArray(children);
 
 export const elementChildren = (element: ContentElement): ContentChild[] =>
-    flattenChildren(element.props.children);
+    childNodes(element.props.children);
 
 export const childElements = (element: ContentElement): ContentElement[] =>
     elementChildren(element).filter(isElement);
@@ -51,7 +55,7 @@ const hasOnlyElementChildren = (element: ContentElement): boolean =>
     );
 
 export const textOf = (node: ReactNode): string =>
-    flattenChildren(node)
+    childNodes(node)
         .map((child) => {
             if (isElement(child)) {
                 return textOf(child.props.children);

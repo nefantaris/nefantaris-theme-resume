@@ -9,7 +9,10 @@ const backLinkClasses =
 
 const PostTemplate = ({ meta, children }: TemplateProps) => (
     <article className={`${railGridClasses} lg:grid-rows-[auto_auto_auto]`}>
-        <div className="lg:sticky lg:top-10 lg:col-start-1 lg:row-start-1 lg:self-start">
+        <div
+            data-part="sidebar"
+            className="lg:sticky lg:top-10 lg:col-start-1 lg:row-start-1 lg:self-start"
+        >
             <Link href="/blog" className={backLinkClasses}>
                 <span aria-hidden="true">←</span>
                 All posts
@@ -21,8 +24,11 @@ const PostTemplate = ({ meta, children }: TemplateProps) => (
                 />
             )}
         </div>
-        <header className={`max-w-measure mt-4 lg:mt-0 ${railContentClasses}`}>
-            <h1 className="text-3xl font-semibold text-balance md:text-4xl">
+        <header
+            data-part="post-header"
+            className={`max-w-measure mt-4 lg:mt-0 ${railContentClasses}`}
+        >
+            <h1 className="font-heading text-3xl text-balance md:text-4xl">
                 {meta.title}
             </h1>
             {!!meta.description && (
@@ -34,7 +40,7 @@ const PostTemplate = ({ meta, children }: TemplateProps) => (
         <div
             className={`border-brand-border max-w-measure mt-8 border-t pt-8 ${railContentClasses}`}
         >
-            <Prose>{children}</Prose>
+            <Prose data-part="content">{children}</Prose>
         </div>
         <footer
             className={`border-brand-border max-w-measure mt-12 border-t pt-6 lg:hidden ${railContentClasses}`}

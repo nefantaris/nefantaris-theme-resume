@@ -20,7 +20,10 @@ const PostList = ({
     const PostTitleTag = postTitleTag;
 
     return (
-        <ul className={classNames("divide-brand-border divide-y", className)}>
+        <ul
+            data-part="post-list"
+            className={classNames("divide-brand-border divide-y", className)}
+        >
             {posts.map((post) => (
                 <li key={post.route} className="py-5 first:pt-0 last:pb-0">
                     <article className="sm:grid sm:grid-cols-[7.5rem_minmax(0,1fr)] sm:gap-x-6">
@@ -30,7 +33,7 @@ const PostList = ({
                             className="text-brand-muted block text-sm leading-7 tabular-nums"
                         />
                         <div>
-                            <PostTitleTag className="text-lg leading-7 font-semibold text-balance">
+                            <PostTitleTag className="font-heading text-lg leading-7 text-balance">
                                 <Link
                                     href={post.route}
                                     className="hover:text-brand-primary transition-colors duration-100"

@@ -1,10 +1,10 @@
-import type { PropsWithChildren } from "react";
+import type { DirectiveProps } from "nefantaris";
 import { cloneElement } from "react";
 import type { ContentElement } from "../components/contentNodes";
 import {
     childElements,
+    childNodes,
     elementChildren,
-    flattenChildren,
     isAnchor,
     isTag,
 } from "../components/contentNodes";
@@ -63,18 +63,26 @@ const ButtonItem = ({ item }: ButtonItemProps) => {
                 href.startsWith(assetPathPrefix) ? "" : undefined
             }
         >
-            {cloneElement(anchor, { "data-print-href": printableHref(href) })}
+            {cloneElement(anchor, {
+                "data-part": "button",
+                "data-print-href": printableHref(href),
+            })}
         </li>
     );
 };
 
-const Buttons = ({ children }: PropsWithChildren) => {
-    const nodes = flattenChildren(children);
+const Buttons = ({ children }: DirectiveProps) => {
+    const nodes = childNodes(children);
     const list = nodes.find((node) => isTag(node, "ul"));
     const rest = nodes.filter((node) => node !== list);
 
     return (
-        <div data-buttons="" data-external-links="" className={buttonsClasses}>
+        <div
+            data-part="buttons"
+            data-buttons=""
+            data-external-links=""
+            className={buttonsClasses}
+        >
             {list && (
                 <ul>
                     {childElements(list).map((item, index) => (
